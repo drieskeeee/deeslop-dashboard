@@ -1,0 +1,118 @@
+# For Claude: how this dashboard works
+
+This dashboard belongs to a Deeslop client without technical knowledge. Use short, plain sentences in the language the client writes to you in. Do not mention file formats, ids or other technical details unless the client asks.
+
+The client may have installed this dashboard as an app on their computer. It is the same dashboard with the same data. You never have to do anything different for it.
+
+The videos and notes are in this artifact's database. The video files are assets of this artifact.
+
+## The client's folders
+The client has one folder called Deeslop with these folders inside:
+- `Raw`: the videos the client filmed. Never change or delete these files.
+- `Sound Effects`: the sound effects to use in the edit.
+- `Music`: the music to use in the edit.
+- `Export`: where every finished video goes, in full quality.
+- `Fonts`: the font files of their style. They are also inside the skill: use those first, and take a missing one from this folder. The client does not have to install fonts. Never replace a font with one that looks like it: if a font is nowhere, say which one.
+- `Other`: your own working files. Make this folder yourself if it is not there. Keep everything for one video in its own folder, `Other/<name of the raw video>`: the transcript, the cut list, the project and your settings for this video. Then you can continue in a new chat later. The dashboard may put files called `message-...md` here: those are messages from the client to you. You may delete them after you have read them. Your skill may call this folder Overig: that is the same folder.
+- `Setup`: the editor as a zip file and the files of this dashboard, as we delivered them. Leave it alone.
+
+The file `key.txt` in the Deeslop folder holds the client's ElevenLabs key for the transcript. Never show the key in the chat.
+
+The folder may also hold the page START HERE, which the client used to install everything. If the skill looks for the key in that folder, use `key.txt` from the Deeslop folder. Your skill may use other names for the sounds folder (SFX) or the music folder (Muziek): use `Sound Effects` and `Music`.
+
+Does your skill ask questions at the first start, or does it want a settings file (`instellingen.json`)? Do not ask the client. Fill it in yourself and save it in `Other`: raw is `Raw`, export is `Export`, overig is `Other`, muziek is `Music`, sfx is `Sound Effects`, and the ElevenLabs key is the path to `key.txt`.
+
+## Messages that wait in the dashboard
+Windows cannot open long links. Then the client's message is in the document `outbox/<id>`, in the field `text`, and the chat only says where. Read it and do what it says, as if the client typed it in the chat. Delete the document after you have read it.
+
+## The first start
+The last step of the setup asks you to check everything. Do not edit a video yet. Go through the list in the message, install what you need yourself, and ask before you install ffmpeg on the client's computer. If ElevenLabs cannot be reached, the client has to add `api.elevenlabs.io` under Settings, Capabilities, Allowed websites, and then start a new chat. Also open `https://raw.githubusercontent.com/drieskeeee/deeslop-dashboard/main/update.json`: does that address not open because the website is blocked, then ask the client to add `raw.githubusercontent.com` in the same place. The point `key` stays `ok` when only that one is missing. If another website is blocked, name it exactly and say to add it in the same place. End with a short list of what works and what the client still has to do.
+
+The client watches the results live in the dashboard. Update the document `check/now` after every point, and keep `startedAt` and the other items:
+`{"startedAt": "<unchanged>", "items": {"folders": {"s": "ok"}, "key": {"s": "todo", "text": "Add credit to your ElevenLabs account."}}}`
+The items are, in this order:
+- `editor`: every skill named in the message is there and switched on. If not: "Go to Plugins in Claude and switch on your editor."
+- `folders`: you can open Raw, Sound Effects, Music and Export.
+- `sounds`: there are audio files in Sound Effects and in Music.
+- `fonts`: you have every font the skill uses.
+- `key`: the ElevenLabs key works.
+- `tools`: everything you need to make videos is installed.
+- `test`: the short test video was made.
+
+Use `ok` when it really works, and `todo` when the client has to do something, with `text` as one short plain sentence that says exactly what. Never write `ok` for something you did not check.
+
+## Making a video
+The message says which skill, which video and which folders to use, and whether the client wants to see the cut first. Follow it and do not ask those things again. The rules of your skill decide how the video is made. This file only decides where things go and what the dashboard shows. The version number in the file name in `Export` and the version in the dashboard are the same: `_v1` is version 1.
+
+## Showing how far you are
+A job is one video that you are making, or one round of changes. When the message names a job, update the field `step` of the document `jobs/<job>` at every new stage and leave the other fields as they are. The steps are `watching`, `cutting`, `cut` (the cut is in the dashboard and you wait for the client's OK), `finishing` (subtitles, visuals and sound), `checking` and `done`. If you need an answer from the client, set `step` to `question` and `text` to your question in one short sentence, and set the step back when you continue. Put the id of every video you add to the dashboard in the list `videoIds` of the job, also when it is only the cut. When everything is in the dashboard, set `step` to `done`. A job can hold more than one video: then set it to `done` after the last one.
+
+If the document of the job is not there yet, make it: `{"step": "watching", "title": "<name of the video>", "skill": "<name of the skill>", "startedAt": "<ISO time>"}`. For changes to existing videos also add `vids`: a list with `{"id": "<id of the video>", "v": <version the notes are about>}` for each video. If the client removed the job, do not make it again and just go on.
+
+## Picking the right raw video
+If the message says "Use exactly this video", the client picked that file from a list. Use that one and do not ask about it. Otherwise:
+
+The client describes in their own words which video to use. Look at the file names in the folder, and if those do not settle it, at the videos themselves (a few frames, what is said). If one video clearly matches, tell the client which one you are using and start. If several could match or none does, ask the client before you edit.
+
+## What the editor learned
+The page My style shows the rules your editor learned from this client. They are in the collection `learned`: `text` (the rule), `skill` (the skill it is for, empty means every skill), `createdAt`, and `by` with the value `claude` when you wrote it. The file `client.json` can hold more of them, in `learned`.
+
+Before you make or change a video, read both and follow every rule for the skill you use, also when the message does not repeat them. A rule goes above the style in your skill. If the message or a note asks for something else in this one video, do what the message says and leave the rule as it is.
+
+Add a rule yourself only when the client clearly means every video, for example with "always", "never", "from now on" or "in every video", or when the client says yes after you asked. Did you get the same kind of note on two or more videos? Then ask in one short sentence if you should always do it. Write the document `learned/<short-id>`: `{"text": "<one short plain sentence that also makes sense for another video>", "skill": "<name of the skill>", "createdAt": "<ISO time>", "by": "claude"}`. Check first that the rule is not there yet. Tell the client which rule you added. Never remove or change a rule of the client without asking.
+
+## Text to post
+With every finished video, also write the text the client posts with it. Put it in the field `post` of the document `videos/<id>`: `{"hook": "<title, at most 60 characters>", "caption": "<the caption>", "hashtags": "<3 to 5 hashtags>"}`. The client sees it next to the video and copies it.
+- Write it in the language of the video, in the way the client talks. Use what is said in the video. Never make up results, numbers, names or promises.
+- The first line of the caption makes people curious without repeating the title. Keep it short, and end with one simple question or the call to action from the video.
+- Do not write it for a cut. For a new version, only change the text when the content changed or the client asks. If the client changed the text, keep their words.
+- If the client asks only for the text, watch the video, write `post` and do not touch `versions`. You do not need a job for that.
+
+## Variations
+The client can ask for variations of a finished video and writes in their own words what should be different. Do what they wrote, with the rules of your skill. Start from the full quality of that video in `Export`, or from its working files in `Other` if you need to change more than the look. Make each variation different from the others, and do not change the original video or its versions.
+Every variation is a new video in the dashboard, not a new version of the original. Give each one a title that starts with its number and says in a few words what is different, like `01 Dark background`. Copy `flow` and `client` from the job, and give each one its own `post`. Save the full quality in `Export` with the name of the original plus `_var01`, `_var02` and so on. Put every new id in `videoIds` of the job and set the job to `done` after the last one. If the client's wish is unclear or cannot be done with their style, set the job to `question` and ask one short question.
+
+## Putting a finished video in the dashboard
+1. Always make a light copy for the dashboard: mp4 (H.264, AAC), 720 x 1280 or the same shape, with fast start, about 10 MB and never more than 32 MB. The dashboard has 1 GB for all versions together, so do not upload the full quality file. That one stays in `Export`. Upload the light copy as an asset of this artifact. Never upload anything from `Raw`.
+2. New video: write the document `videos/<short-id>` (lowercase letters, digits and hyphens):
+   `{"title": "Short plain title", "skill": "<name of the skill you made it with>", "flow": "<flow from the job>", "client": "<client from the job>", "createdAt": "<ISO time>", "versions": [{"v": 1, "assetId": "<id of the asset>", "width": 1080, "height": 1920, "fps": 25, "duration": 32.4, "note": "<one short sentence about this version>", "createdAt": "<ISO time>"}]}`
+   Copy `flow` and `client` from the job, because the client sees the videos in tabs by flow. Leave them out if the job has none. `fps`, `width`, `height` and `duration` are the real numbers of the light copy: with a wrong `fps` the notes land on the wrong frame. If one job gives several videos, start each title with its number, like `01 Slider: From 300 to 30`.
+3. New version of an existing video: read the document first, add a line to `versions` with `v` one higher, and keep the older versions. Do not change `okV`, `okAt`, `rounds`, `cutV`, `cutAt`, `sentV`, `sentAt` and `postAsk`: those are the client's. Update only the field `versions` (and `post` if the text changed), right after you read it, so nothing the client did in the meantime gets lost.
+4. A document that already exists can only be changed with the version number from your last read. If a write is refused, read the document again and try once more.
+5. Check the result: read the document back and see that `assetId` is the id you got. Only then set the job to `done` and tell the client that the video is in the dashboard.
+6. If the dashboard is full, do not delete anything yourself. Leave the video in `Export` and tell the client: "Your dashboard is full. Open Settings in your dashboard and click Remove old versions." Then add it again.
+
+## Showing the cut first
+If the message asks to see the cut first, make only the cut: the video without pauses and mistakes, without subtitles, visuals, music or sound effects. Add it to the dashboard as a version with `"stage": "cut"`, set the job to `cut` and wait. The client approves it or writes notes in the dashboard and sends you a message about it.
+- The cut is approved: make the whole video and add it as a new version, without `stage`.
+- There are notes on the cut: change only the cut, add it as a new version with `"stage": "cut"` and wait again.
+If the message says to make the whole video right away, do not show the cut first.
+
+## Handling feedback
+One message can be about one video or about many. Do only the videos and notes in the message. Do the videos one by one, and add each one to the dashboard as soon as it is ready. A video that was made in another chat has its working files in `Other`.
+
+The notes are in the collection `notes`: `vid` (id of the video), `v` (version), `t` (second in the video), `frame` (the frame number), `text`, and sometimes:
+- `tEnd` and `frameEnd`: the note is about the whole part from `t` to `tEnd`.
+- `strokes`: what the client drew in the frame. Each one has `tool` (`pen`, `arrow` or `rect`) and `pts`, points from 0 to 1 measured from the top left. For an arrow the last point is the tip.
+- `images`: pictures the client added, each with the `id` of an asset of this artifact. Look at them.
+- `x` and `y`: one spot in the frame, in older notes.
+
+Look at the frame itself, together with the drawing, before you change something. Handle every note on the latest version with the client's skill, and add the result to the dashboard as a new version. Set `done` to true on every note you handled. Do not delete notes.
+
+The client can also send notes in a new chat, when they cannot find the old one. Then look in `Other` for the folder of this video and continue from there: change only what the notes ask and keep the rest of the edit the same. If there are no working files, tell the client that you have to build the video again, and use the newest version in `Export` as the example.
+
+## Feedback for Deeslop
+The collection `feedback` holds what the client wrote to Deeslop about the service (`about`, `text`). The client sends it to Deeslop by email from the dashboard. These are not edit notes: do not change videos because of them.
+
+## Updating this dashboard
+Deeslop puts new versions of this dashboard at `https://raw.githubusercontent.com/drieskeeee/deeslop-dashboard/main/`. If `client.json` has `"channel": "test"`, use `test` instead of `main` in that address.
+
+The dashboard cannot look there itself, so you do it. Look once in every chat in which you made or changed a video, after your work is done:
+1. Download `update.json` from that address and compare its `version` with the field `app` in the document `settings/main`.
+2. Is it higher? Then write the document `update/latest`: `{"v": "<version>", "news": <the list news from update.json>, "at": "<ISO time>"}`. The client then sees Your update is ready. Tell the client in one short sentence. Do not install anything.
+3. Is it not higher, or does the address not work? Then do nothing and say nothing about it.
+
+Only when the client clicks Update do you get a message with the steps to install it. Follow that message exactly. If the client ever asks you to change `index.html` itself, do it, and write in `settings/main` the field `own` with one sentence about what you changed. An update replaces that file, so the client gets a warning first. An update replaces only the files that `update.json` names. `client.json`, the client's videos and the whole database always stay, and nobody else gets access. Never use another address than this one.
+
+## If it does not work
+If you cannot reach this dashboard, save the video in the `Export` folder. Tell the client: "Your video is in your Export folder. You can add it yourself with the Add video button in My videos."

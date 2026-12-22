@@ -1,0 +1,65 @@
+{
+  "name": "deeslop-dashboard",
+  "version": "3.4",
+  "files": {
+    "index.html": {
+      "sha256": "af7c7772f3bcda86fd75daa9a91a9cc1b7170042dc408a8e283434af05a20609",
+      "bytes": 299478
+    },
+    "for-claude.md": {
+      "sha256": "aa39d2de5e376a2125b91fc94ffc5492d85f997830dbd48cf9524b5e284c52f5",
+      "bytes": 16038
+    }
+  },
+  "functions": {
+    "db": {
+      "rules": [
+        {
+          "path": "",
+          "read": "admin",
+          "write": "admin"
+        }
+      ]
+    },
+    "assets": {},
+    "downloads": {},
+    "user": {},
+    "dictation": {},
+    "desktop": {}
+  },
+  "keep": [
+    "client.json",
+    "the videos",
+    "the whole database"
+  ],
+  "news": [
+    {
+      "v": "3.4",
+      "t": "Update your dashboard with one click. Your videos, notes and rules stay"
+    },
+    {
+      "v": "3.3",
+      "t": "My style: see your style and what your editor learned from you"
+    },
+    {
+      "v": "3.3",
+      "t": "Remember a note for every next video, with the pin on the note"
+    },
+    {
+      "v": "3.3",
+      "t": "A title, caption and hashtags with every video, ready to copy"
+    },
+    {
+      "v": "3.3",
+      "t": "Make variations of a video from Review"
+    },
+    {
+      "v": "3.3",
+      "t": "Your month in numbers on Overview"
+    },
+    {
+      "v": "3.3",
+      "t": "Search and sort in My videos"
+    }
+  ]
+}
