@@ -3,8 +3,8 @@
   "version": "3.4",
   "files": {
     "index.html": {
-      "sha256": "ad054a7499bdfcc6543c3379fb143a9db079c31f60793a061bec2cda42ff3b99",
-      "bytes": 299694
+      "sha256": "a42643e45141b0fa7132a167297688ecbc10944a96dcafaf78cd3533e7c46b4e",
+      "bytes": 299616
     },
     "for-claude.md": {
       "sha256": "aa39d2de5e376a2125b91fc94ffc5492d85f997830dbd48cf9524b5e284c52f5",
