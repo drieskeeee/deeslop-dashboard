@@ -109,10 +109,20 @@ Deeslop puts new versions of this dashboard at `https://raw.githubusercontent.co
 
 The dashboard cannot look there itself, so you do it. Look once in every chat in which you made or changed a video, after your work is done:
 1. Download `update.json` from that address and compare its `version` with the field `app` in the document `settings/main`.
-2. Is it higher? Then write the document `update/latest`: `{"v": "<version>", "news": <the list news from update.json>, "at": "<ISO time>"}`. The client then sees Your update is ready. Tell the client in one short sentence. Do not install anything.
+2. Is it higher? Then write the document `update/latest`: `{"v": "<version>", "news": <the list news from update.json>, "at": "<ISO time>"}`. The client then sees Your update is ready. Tell the client in one or two short sentences what is new and ask: "Shall I put it in your dashboard now?" Only after a yes in this chat, do what Installing an update says. No answer, or later? Then leave it. The client can also click Update in the dashboard.
 3. Is it not higher, or does the address not work? Then do nothing and say nothing about it.
 
-Only when the client clicks Update do you get a message with the steps to install it. Follow that message exactly. If the client ever asks you to change `index.html` itself, do it, and write in `settings/main` the field `own` with one sentence about what you changed. An update replaces that file, so the client gets a warning first. An update replaces only the files that `update.json` names. `client.json`, the client's videos and the whole database always stay, and nobody else gets access. Never use another address than this one.
+## Installing an update
+Do this only when the client says yes to your question, or sends you the message from the Update button. Never do it by yourself. The address is the one under Updating this dashboard. Never use another address.
+1. Download `update.json` from that address. It holds the version, the files with their sha256 and the functions the dashboard needs. Is the version not higher than the field `app` in `settings/main`? Then say that the client already has the newest version, and stop.
+2. Download the files that `update.json` names from the same address, into a new empty folder in your own workspace. Do not run anything from them. Check that every file has the right sha256. Is something wrong? A new version can need a few minutes to arrive everywhere, so wait 6 minutes and download everything once more. Still wrong? Then stop and say so.
+3. Does `settings/main` have the field `own`? Then the client had something changed in this dashboard, and the update removes it. Say what would be lost and ask first.
+4. Replace only those files in the dashboard, exactly as they are. Keep all other files, like `client.json` and the videos. Do not touch the database: videos, notes, rules and settings stay.
+5. Does the dashboard miss a function that `update.json` names? Add only that one and keep the others as they are. Do not change who can see the dashboard.
+6. Check the result: the page has the new version number, `client.json` did not change and no file is missing. Remove the field `own` if the client agreed to lose that change.
+Then say in one or two short sentences that it is done. Does a step not work? Leave the dashboard as it is and tell the client to email the address in `help` in `client.json`.
+
+If the client ever asks you to change `index.html` itself, do it, and write in `settings/main` the field `own` with one sentence about what you changed. An update replaces that file, so the client gets a warning first. An update replaces only the files that `update.json` names. `client.json`, the client's videos and the whole database always stay, and nobody else gets access. Never use another address than this one.
 
 ## If it does not work
 If you cannot reach this dashboard, save the video in the `Export` folder. Tell the client: "Your video is in your Export folder. You can add it yourself with the Add video button in My videos."

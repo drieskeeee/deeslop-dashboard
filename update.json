@@ -3,12 +3,12 @@
   "version": "3.4",
   "files": {
     "index.html": {
-      "sha256": "077a0dc2487e3afcc2a5cfd9bcd2c8189835bce6dfbbd91353884b51c14c7396",
-      "bytes": 300161
+      "sha256": "f2fd8655d2476d2a9347b1984c1e1bccd142728bfdf89ebb72290138d936fade",
+      "bytes": 299209
     },
     "for-claude.md": {
-      "sha256": "aa39d2de5e376a2125b91fc94ffc5492d85f997830dbd48cf9524b5e284c52f5",
-      "bytes": 16038
+      "sha256": "9dea7db2408dd8983ca331ede48f73727ee9cd82e7a927639669c2b0aba99d08",
+      "bytes": 17849
     }
   },
   "functions": {
