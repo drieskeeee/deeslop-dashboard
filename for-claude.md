@@ -96,7 +96,7 @@ Checked: auto
 **Before you choose B-roll, every time:**
 1. List the whole folder and every folder inside it. Take only video files.
 2. Compare the list with the file. A clip that is not in it, or that has another size, is new or changed. Is there a block with the same file name and the same size, but in another folder? If that old place is empty now, the clip was moved: change only its place. If it is still there too, the new one is only a copy: skip it. Is a clip in the file but not in the folder? It may still be loading or somebody moved it: leave the block as it is and do not use the clip.
-3. Watch only the new and changed clips: bring the clip to your workspace, take 1 frame per second (at most 30 for a long clip), look at the frames and write the block. Remove the copy when you are done.
+3. Watch only the new and changed clips: bring the clips to your workspace one at a time. A clip of more than about 150 MB can take a few minutes. Does it stop because it takes too long? Then ask for the same clip again right away, up to three times: it goes on where it was. For each clip, take 1 frame per second (at most 30 for a long clip), look at the frames and write the block. Use the size that the folder shows for `Size`. Remove the copy when you are done.
 4. Save after every 5 clips. Read the file again right before you save, and only add or replace your own blocks, so you never lose work of somebody else. Keep all other blocks exactly as they are. Read the file back once to see that saving works.
 5. Are there more than 20 new clips? Label the 20 newest first and make the video with those. Label the rest after the video is in the dashboard. Tell the client in one short sentence that you do this.
 

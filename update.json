@@ -1,14 +1,14 @@
 {
   "name": "deeslop-dashboard",
-  "version": "3.6",
+  "version": "3.6.1",
   "files": {
     "index.html": {
-      "sha256": "9e62adc2ed25b370554446e85e39921391483d2a2186a5fe37eb38bd06491656",
-      "bytes": 319774
+      "sha256": "d3e248f449c2f0ee1f58cbed96b94f10ca881503d2ec003ca7b74e75591e2cbe",
+      "bytes": 319778
     },
     "for-claude.md": {
-      "sha256": "a6ec6066dce884dbe392a26df954ca1de529a87220212515b159046f8a9f6d06",
-      "bytes": 27040
+      "sha256": "c5f0bebe2911ada597fa2ac51df7ee26f8a28462fdfc224bca5d90ee0ce768fb",
+      "bytes": 27303
     }
   },
   "functions": {
@@ -34,11 +34,11 @@
   ],
   "news": [
     {
-      "v": "3.6",
+      "v": "3.6.1",
       "t": "Is your B-roll in Google Drive? Choose your folder in Settings, and your editor finds the right clips by itself"
     },
     {
-      "v": "3.6",
+      "v": "3.6.1",
       "t": "New clips in that folder work right away. You do not have to tell us or change anything"
     },
     {
