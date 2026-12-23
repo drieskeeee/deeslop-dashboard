@@ -1,14 +1,14 @@
 {
   "name": "deeslop-dashboard",
-  "version": "3.4",
+  "version": "3.5",
   "files": {
     "index.html": {
-      "sha256": "f2fd8655d2476d2a9347b1984c1e1bccd142728bfdf89ebb72290138d936fade",
-      "bytes": 299209
+      "sha256": "73bb8250d95b4cb638f38e4ad8ae9b72be35ee8632187ff7796e8cfafde31248",
+      "bytes": 312697
     },
     "for-claude.md": {
-      "sha256": "9dea7db2408dd8983ca331ede48f73727ee9cd82e7a927639669c2b0aba99d08",
-      "bytes": 17849
+      "sha256": "1dbbd4a0191579cf95d9aa5cc896a7c6bdad8e2deec36b70d597d3315643dae3",
+      "bytes": 21489
     }
   },
   "functions": {
@@ -33,6 +33,18 @@
     "the whole database"
   ],
   "news": [
+    {
+      "v": "3.5",
+      "t": "Is your B-roll in Frame.io? Connect it in Settings, and your editor finds the right clips by itself"
+    },
+    {
+      "v": "3.5",
+      "t": "New B-roll works right away. Just put it in the same folder"
+    },
+    {
+      "v": "3.5",
+      "t": "Review is faster. Click anywhere on the timeline and your video plays from there"
+    },
     {
       "v": "3.4",
       "t": "Update your dashboard with one click. Your videos, notes and rules stay"
