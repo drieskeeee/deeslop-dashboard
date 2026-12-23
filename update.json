@@ -1,14 +1,14 @@
 {
   "name": "deeslop-dashboard",
-  "version": "3.5",
+  "version": "3.6",
   "files": {
     "index.html": {
-      "sha256": "73bb8250d95b4cb638f38e4ad8ae9b72be35ee8632187ff7796e8cfafde31248",
-      "bytes": 312697
+      "sha256": "9e62adc2ed25b370554446e85e39921391483d2a2186a5fe37eb38bd06491656",
+      "bytes": 319774
     },
     "for-claude.md": {
-      "sha256": "1dbbd4a0191579cf95d9aa5cc896a7c6bdad8e2deec36b70d597d3315643dae3",
-      "bytes": 21489
+      "sha256": "a6ec6066dce884dbe392a26df954ca1de529a87220212515b159046f8a9f6d06",
+      "bytes": 27040
     }
   },
   "functions": {
@@ -33,6 +33,14 @@
     "the whole database"
   ],
   "news": [
+    {
+      "v": "3.6",
+      "t": "Is your B-roll in Google Drive? Choose your folder in Settings, and your editor finds the right clips by itself"
+    },
+    {
+      "v": "3.6",
+      "t": "New clips in that folder work right away. You do not have to tell us or change anything"
+    },
     {
       "v": "3.5",
       "t": "Is your B-roll in Frame.io? Connect it in Settings, and your editor finds the right clips by itself"
