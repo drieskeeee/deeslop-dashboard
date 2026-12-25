@@ -1,10 +1,10 @@
 {
   "name": "deeslop-dashboard",
-  "version": "3.6.1",
+  "version": "3.7",
   "files": {
     "index.html": {
-      "sha256": "d3e248f449c2f0ee1f58cbed96b94f10ca881503d2ec003ca7b74e75591e2cbe",
-      "bytes": 319778
+      "sha256": "15d5990d0e66a921787dce376537ff3df827a1dac62d8817bfa389d66908e16f",
+      "bytes": 325732
     },
     "for-claude.md": {
       "sha256": "c5f0bebe2911ada597fa2ac51df7ee26f8a28462fdfc224bca5d90ee0ce768fb",
@@ -33,6 +33,10 @@
     "the whole database"
   ],
   "news": [
+    {
+      "v": "3.7",
+      "t": "Remove more videos at once. Click Select in My videos, pick your videos and click Remove"
+    },
     {
       "v": "3.6.1",
       "t": "Is your B-roll in Google Drive? Choose your folder in Settings, and your editor finds the right clips by itself"
