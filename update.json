@@ -1,10 +1,10 @@
 {
   "name": "deeslop-dashboard",
-  "version": "3.7",
+  "version": "3.7.1",
   "files": {
     "index.html": {
-      "sha256": "15d5990d0e66a921787dce376537ff3df827a1dac62d8817bfa389d66908e16f",
-      "bytes": 325732
+      "sha256": "8de4f96af0c848e9c75e66884d3b2219275c3478835007d14c6c1018259c26a3",
+      "bytes": 326465
     },
     "for-claude.md": {
       "sha256": "c5f0bebe2911ada597fa2ac51df7ee26f8a28462fdfc224bca5d90ee0ce768fb",
@@ -34,8 +34,8 @@
   ],
   "news": [
     {
-      "v": "3.7",
-      "t": "Remove more videos at once. Click Select in My videos, pick your videos and click Remove"
+      "v": "3.7.1",
+      "t": "Remove more videos at once. Tick the circle on your videos in My videos and click Remove"
     },
     {
       "v": "3.6.1",
