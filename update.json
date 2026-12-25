@@ -1,14 +1,14 @@
 {
   "name": "deeslop-dashboard",
-  "version": "3.7.1",
+  "version": "3.8",
   "files": {
     "index.html": {
-      "sha256": "8de4f96af0c848e9c75e66884d3b2219275c3478835007d14c6c1018259c26a3",
-      "bytes": 326465
+      "sha256": "3382abf10a402f97b61a76456f869f2888e106f5b5d960200c764b0c9f20ec12",
+      "bytes": 333409
     },
     "for-claude.md": {
-      "sha256": "c5f0bebe2911ada597fa2ac51df7ee26f8a28462fdfc224bca5d90ee0ce768fb",
-      "bytes": 27303
+      "sha256": "76aa3c4a1654a580b0a64c4e01e63eb4a63ac29a218cc4942c2beba1c6bc874b",
+      "bytes": 27470
     }
   },
   "functions": {
@@ -33,6 +33,18 @@
     "the whole database"
   ],
   "news": [
+    {
+      "v": "3.8",
+      "t": "Approve a video right from My videos. Click the check mark on the video"
+    },
+    {
+      "v": "3.8",
+      "t": "Select, approve or send notes for a whole group at once"
+    },
+    {
+      "v": "3.8",
+      "t": "Do you make videos for clients? Fill in the client in Create video, and My videos and Review are sorted by client"
+    },
     {
       "v": "3.7.1",
       "t": "Remove more videos at once. Tick the circle on your videos in My videos and click Remove"
